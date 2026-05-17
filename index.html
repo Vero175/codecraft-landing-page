@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft Bootcamp | Aprende Desarrollo Web con IA</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes premium de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Enlace optimizado al script dinámico de interactividad (app.js) -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <!-- Navegación Principal -->
+    <nav class="cc-navbar">
+        <div class="cc-logo">CodeCraft<span>_</span></div>
+        <div class="cc-nav-links">
+            <a href="#beneficios" class="cc-nav-link">Beneficios</a>
+            <a href="#plan-estudios" class="cc-nav-link">Plan de Estudios</a>
+            <a href="#testimonios" class="cc-nav-link">Testimonios</a>
+            <a href="#faq" class="cc-nav-link">Preguntas Frecuentes</a>
+            <a href="#registro" class="cc-btn-nav">Asegurar Beca</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- SECCIÓN 1: Hero Section (Impacto inicial) -->
+        <header class="cc-hero">
+            <span class="cc-badge">🚀 BOOTCAMP 2026</span>
+            <h1 class="cc-hero-title">Domina JavaScript y multiplica tu velocidad con <span>Inteligencia Artificial</span></h1>
+            <p class="cc-hero-subtitle">De cero a desarrollador Full Stack profesional creando proyectos del mundo real asistido por modelos de lenguaje generativo como Gemini en tiempo récord.</p>
+            
+            <!-- [SNIPPET 2] - Contador Regresivo de Urgencia Integrado -->
+            <div class="cc-cmp-timer-container">
+                <div class="cc-cmp-timer-title">⌛ LA OFERTA DE BECA DEL 50% TERMINA EN:</div>
+                <div class="cc-cmp-timer-grid">
+                    <div class="cc-cmp-timer-box">
+                        <span id="cc-timer-days" class="cc-cmp-timer-num">00</span>
+                        <span class="cc-cmp-timer-label">Días</span>
+                    </div>
+                    <div class="cc-cmp-timer-box">
+                        <span id="cc-timer-hours" class="cc-cmp-timer-num">00</span>
+                        <span class="cc-cmp-timer-label">Horas</span>
+                    </div>
+                    <div class="cc-cmp-timer-box">
+                        <span id="cc-timer-minutes" class="cc-cmp-timer-num">00</span>
+                        <span class="cc-cmp-timer-label">Min</span>
+                    </div>
+                    <div class="cc-cmp-timer-box">
+                        <span id="cc-timer-seconds" class="cc-cmp-timer-num">00</span>
+                        <span class="cc-cmp-timer-label">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cc-hero-actions">
+                <a href="#registro" class="cc-btn-primary">Descargar Temario Gratis</a>
+                <a href="#plan-estudios" class="cc-btn-secondary">Explorar Módulos</a>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 2: Propuesta de Valor (Beneficios) -->
+        <section id="beneficios" class="cc-section">
+            <span class="cc-section-tag">POR QUÉ ELEGIRNOS</span>
+            <h2 class="cc-section-title">La diferencia de aprender en la era de la IA</h2>
+            <div class="cc-grid-beneficios">
+                <div class="cc-card">
+                    <div class="cc-card-icon">⚡</div>
+                    <h3>Desarrollo Acelerado</h3>
+                    <p>No memorices sintaxis obsoleta. Te enseñamos a usar Gemini y Google AI Studio para co-crear código y resolver bugs en segundos.</p>
+                </div>
+                <div class="cc-card">
+                    <div class="cc-card-icon">💼</div>
+                    <h3>Proyectos Reales</h3>
+                    <p>Construirás un portafolio sólido en GitHub con proyectos reales, arquitecturas modulares y despliegues listos para producción.</p>
+                </div>
+                <div class="cc-card">
+                    <div class="cc-card-icon">🚀</div>
+                    <h3>Mentoría Senior</h3>
+                    <p>Clases guiadas por ingenieros activos en la industria que te enseñarán flujos de trabajo profesionales y Prompt Engineering avanzado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Características (Módulos del Curso) -->
+        <section id="plan-estudios" class="cc-section cc-section-alt">
+            <span class="cc-section-tag">PLAN DE ESTUDIOS</span>
+            <h2 class="cc-section-title">Un temario diseñado para el futuro</h2>
+            <div class="cc-timeline">
+                <div class="cc-timeline-item">
+                    <div class="cc-timeline-dot"></div>
+                    <div class="cc-timeline-content">
+                        <span class="cc-timeline-badge">Módulo 1</span>
+                        <h4>Fundamentos de JS y Prompting Eficaz</h4>
+                        <p>Sintaxis moderna de ES6+, manipulación interactiva del DOM y cómo estructurar prompts exactos con Google AI Studio para generar interfaces de usuario libres de errores.</p>
+                    </div>
+                </div>
+                <div class="cc-timeline-item">
+                    <div class="cc-timeline-dot"></div>
+                    <div class="cc-timeline-content">
+                        <span class="cc-timeline-badge">Módulo 2</span>
+                        <h4>Arquitectura de Componentes e IIFE</h4>
+                        <p>Aislamiento de código mediante patrones IIFE, namespaces independientes, modularidad escalable y el desarrollo de sistemas de diseño visual consistentes.</p>
+                    </div>
+                </div>
+                <div class="cc-timeline-item">
+                    <div class="cc-timeline-dot"></div>
+                    <div class="cc-timeline-content">
+                        <span class="cc-timeline-badge">Módulo 3</span>
+                        <h4>Persistencia de Datos y APIs de la Nube</h4>
+                        <p>Manejo avanzado de LocalStorage, estados de sesión continuos en cliente y automatización de entrega de datos con servicios de backend ligeros.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: Testimonios (Prueba Social) -->
+        <section id="testimonios" class="cc-section">
+            <span class="cc-section-tag">PRUEBA SOCIAL</span>
+            <h2 class="cc-section-title">Nuestros egresados opinan</h2>
+            
+            <!-- [SNIPPET 3] - Carrusel de Testimonios Autoreproducible Integrado -->
+            <div class="cc-cmp-slider-viewport">
+                <div class="cc-cmp-slider-track" id="cc-slider-track">
+                    <!-- Slide 1 -->
+                    <div class="cc-cmp-slider-item">
+                        <p class="cc-cmp-slider-text">"La forma de aprender desarrollo web en la UPTC cambió con este enfoque. La combinación de Javascript con IA me permitió automatizar mis flujos de desarrollo."</p>
+                        <div class="cc-cmp-slider-user">
+                            <span class="cc-cmp-slider-avatar">AA</span>
+                            <div>
+                                <h4>Andrés Albarracín</h4>
+                                <span>Estudiante de Sistemas - Tunja</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="cc-cmp-slider-item">
+                        <p class="cc-cmp-slider-text">"El módulo de persistencia y el sistema de componentes modulares me dieron las herramientas para crear mi propio emprendimiento informático."</p>
+                        <div class="cc-cmp-slider-user">
+                            <span class="cc-cmp-slider-avatar">CP</span>
+                            <div>
+                                <h4>Camila Pinzón</h4>
+                                <span>Desarrolladora Junior</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="cc-cmp-slider-item">
+                        <p class="cc-cmp-slider-text">"Increíble curso. No solo aprendí JS moderno, sino a depurar y estructurar lógica escalable apoyado en Gemini con flujos industriales reales."</p>
+                        <div class="cc-cmp-slider-user">
+                            <span class="cc-cmp-slider-avatar">JM</span>
+                            <div>
+                                <h4>Jorge Medina</h4>
+                                <span>Ingeniero de Software</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Puntos de Navegación del Slider -->
+                <div class="cc-cmp-slider-dots" id="cc-slider-dots"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: Preguntas Frecuentes (FAQ) -->
+        <section id="faq" class="cc-section cc-section-alt">
+            <span class="cc-section-tag">FAQ</span>
+            <h2 class="cc-section-title">Preguntas Frecuentes</h2>
+            
+            <!-- [SNIPPET 1] - Acordeón de Preguntas Frecuentes (FAQ) Integrado -->
+            <div class="cc-cmp-faq-container">
+                <div class="cc-cmp-faq-item">
+                    <button class="cc-cmp-faq-trigger">
+                        <span>¿Se necesitan conocimientos previos en programación?</span>
+                        <span class="cc-cmp-faq-icon">↓</span>
+                    </button>
+                    <div class="cc-cmp-faq-content">
+                        <div class="cc-cmp-faq-inner">
+                            No. El plan de estudios de CodeCraft está estructurado de manera progresiva. Comenzamos desde los fundamentos más básicos de lógica de programación y JavaScript, y avanzamos de manera acelerada apoyándonos en herramientas de IA.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cc-cmp-faq-item">
+                    <button class="cc-cmp-faq-trigger">
+                        <span>¿Cómo se integra la Inteligencia Artificial en las clases?</span>
+                        <span class="cc-cmp-faq-icon">↓</span>
+                    </button>
+                    <div class="cc-cmp-faq-content">
+                        <div class="cc-cmp-faq-inner">
+                            No enseñamos a copiar y pegar código ciegamente. Te entrenamos en Prompt Engineering avanzado utilizando Google AI Studio y Gemini para auditar código, optimizar funciones, encontrar bugs complejos y co-crear software de alto impacto 5 veces más rápido.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cc-cmp-faq-item">
+                    <button class="cc-cmp-faq-trigger">
+                        <span>¿Qué tipo de certificación recibiré?</span>
+                        <span class="cc-cmp-faq-icon">↓</span>
+                    </button>
+                    <div class="cc-cmp-faq-content">
+                        <div class="cc-cmp-faq-inner">
+                            Al finalizar satisfactoriamente los 3 módulos del plan de estudios y aprobar la entrega de tu Proyecto Final, recibirás un certificado académico digital verificado por la Universidad Pedagógica y Tecnológica de Colombia (UPTC).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: Formulario de Captura (Persistencia y Conversión) -->
+        <section id="registro" class="cc-section-form">
+            <div class="cc-form-wrapper">
+                <div class="cc-form-info">
+                    <h2>¿Listo para acelerar tu carrera profesional?</h2>
+                    <p>Déjanos tus datos de contacto y descarga al instante el temario curricular oficial del bootcamp en formato PDF. Al aplicar, ingresarás al sorteo de una de nuestras becas del 50% de descuento de la UPTC.</p>
+                    <ul class="cc-form-list">
+                        <li>✓ Acceso ilimitado a las clases grabadas</li>
+                        <li>✓ Certificado verificado por la universidad</li>
+                        <li>✓ Comunidad de aprendizaje exclusiva</li>
+                    </ul>
+                </div>
+                
+                <!-- Contenedor dinámico del formulario de aplicación -->
+                <div class="cc-form-container" id="cc-form-container">
+                    <div id="form-interactive-area">
+                        <h3>Formulario de Aplicación</h3>
+                        <p class="cc-form-sub">Completa los campos para continuar con tu descarga.</p>
+                        
+                        <form id="lp-form-codecraft" autocomplete="off" novalidate>
+                            <!-- Mensaje de confirmación del formulario -->
+                            <div id="form-feedback" class="cc-feedback-message hidden"></div>
+
+                            <div class="cc-input-group" id="group-username">
+                                <label for="username">Nombre Completo</label>
+                                <input type="text" id="username" name="username" required placeholder="Ej. Juan Carlos Pérez">
+                                <span class="cc-error-text" id="error-username"></span>
+                            </div>
+                            <div class="cc-input-group" id="group-email">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                                <span class="cc-error-text" id="error-email"></span>
+                            </div>
+                            <div class="cc-input-group" id="group-phone">
+                                <label for="phone">Teléfono de Contacto</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="Ej. 3123456789">
+                                <span class="cc-error-text" id="error-phone"></span>
+                            </div>
+                            <button type="submit" class="cc-btn-submit" id="submit-btn">
+                                <span>Enviar Aplicación y Descargar</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECCIÓN DE APOYO DE INTERFAZ -->
+    <!-- [SNIPPET 4] - Notificación Social Flotante (Social Proof Toast) Integrada -->
+    <div id="cc-cmp-toast-box" class="cc-cmp-toast-wrapper hidden">
+        <div class="cc-cmp-toast-body">
+            <div class="cc-cmp-toast-indicator"></div>
+            <div class="cc-cmp-toast-content">
+                <span class="cc-cmp-toast-badge">Aplicación Reciente</span>
+                <p><strong>Juan C.</strong> de Tunja acaba de solicitar su Beca CodeCraft.</p>
+                <span class="cc-cmp-toast-time">Hace 3 minutos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 6: Footer (Cierre) -->
+    <footer class="cc-footer">
+        <div class="cc-footer-content">
+            <div class="cc-footer-brand">
+                <div class="cc-logo">CodeCraft<span>_</span></div>
+                <p>Formación tecnológica adaptada a las necesidades globales de la industria.</p>
+            </div>
+            <div class="cc-footer-info">
+                <p>&copy; 2026 CodeCraft. Todos los derechos reservados.</p>
+                <p>Tecnología de Programación de Sistemas Informáticos — UPTC</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,970 @@
+/* ==========================================================================
+   DESIGN TOKENS (Variables del Sistema de Diseño CSS - UPTC)
+   ========================================================================== */
+:root {
+    /* --- TOKENS DE COLOR (Modo Oscuro Premium / Inteligencia Artificial) --- */
+    --cc-sys-bg-dark: #090d16;          /* Fondo base profundo */
+    --cc-sys-bg-surface: #151d30;       /* Superficie para tarjetas y paneles */
+    --cc-sys-bg-hover: #1b263e;         /* Estado interactivo de hover */
+    --cc-sys-color-primary: #2563eb;     /* Azul Eléctrico (Principal) */
+    --cc-sys-color-primary-hover: #1d4ed8;
+    --cc-sys-color-accent: #06b6d4;      /* Cian Brillante (IA & Tecnología) */
+    --cc-sys-color-success: #10b981;     /* Indicadores de éxito */
+    --cc-sys-color-error: #ef4444;       /* Indicadores de error */
+
+    /* --- TOKENS DE TEXTO Y LEGIBILIDAD --- */
+    --cc-sys-text-main: #f8fafc;         /* Blanco suave (Alto contraste) */
+    --cc-sys-text-muted: #94a3b8;        /* Gris medio (Subtítulos) */
+    --cc-sys-text-dim: #64748b;          /* Gris oscuro (Footer / Desactivado) */
+
+    /* --- TOKENS DE TIPOGRAFÍA --- */
+    --cc-sys-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --cc-sys-font-mono: 'JetBrains Mono', monospace;
+
+    /* --- TOKENS DE BORDES Y RADIOS --- */
+    --cc-sys-radius-sm: 6px;
+    --cc-sys-radius-md: 10px;
+    --cc-sys-radius-lg: 20px;
+
+    /* --- TRANSICIONES Y DINÁMICAS (Aceleración por Hardware) --- */
+    --cc-sys-transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --cc-sys-transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --cc-sys-glow-cyan: 0 0 15px rgba(6, 182, 212, 0.3);
+    --cc-sys-shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   RESETS Y REGLAS GENERALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cc-sys-bg-dark);
+    color: var(--cc-sys-text-main);
+    font-family: var(--cc-sys-font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Barra de desplazamiento */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cc-sys-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cc-sys-bg-surface);
+    border-radius: var(--cc-sys-radius-sm);
+    border: 2px solid var(--cc-sys-bg-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cc-sys-text-dim);
+}
+
+/* ==========================================================================
+   NAVEGACIÓN (Navbar)
+   ========================================================================== */
+.cc-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cc-logo {
+    font-family: var(--cc-sys-font-mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cc-sys-text-main);
+    letter-spacing: -1px;
+}
+
+.cc-logo span {
+    color: var(--cc-sys-color-accent);
+}
+
+.cc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.cc-nav-link {
+    color: var(--cc-sys-text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--cc-sys-transition-fast);
+}
+
+.cc-nav-link:hover {
+    color: var(--cc-sys-color-accent);
+}
+
+/* BOTONES DE LA INTERFAZ */
+.cc-btn-nav {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--cc-sys-color-accent);
+    border: 1px solid var(--cc-sys-color-accent);
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--cc-sys-radius-sm);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all var(--cc-sys-transition-fast);
+}
+
+.cc-btn-nav:hover {
+    background-color: var(--cc-sys-color-accent);
+    color: var(--cc-sys-bg-dark);
+    box-shadow: var(--cc-sys-glow-cyan);
+}
+
+.cc-btn-primary {
+    background-color: var(--cc-sys-color-primary);
+    color: var(--cc-sys-text-main);
+    padding: 0.8rem 1.8rem;
+    border-radius: var(--cc-sys-radius-sm);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-block;
+    transition: all var(--cc-sys-transition-fast);
+}
+
+.cc-btn-primary:hover {
+    background-color: var(--cc-sys-color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.cc-btn-secondary {
+    background-color: transparent;
+    color: var(--cc-sys-text-main);
+    padding: 0.8rem 1.8rem;
+    border-radius: var(--cc-sys-radius-sm);
+    border: 1px solid var(--cc-sys-text-dim);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-block;
+    transition: all var(--cc-sys-transition-fast);
+}
+
+.cc-btn-secondary:hover {
+    border-color: var(--cc-sys-text-main);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   SECCIÓN 1: HERO
+   ========================================================================== */
+.cc-hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 5rem 1.5rem;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.cc-badge {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--cc-sys-color-accent);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-family: var(--cc-sys-font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: 1.5px;
+}
+
+.cc-hero-title {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.cc-hero-title span {
+    color: transparent;
+    background: linear-gradient(135deg, var(--cc-sys-color-accent), var(--cc-sys-color-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.cc-hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--cc-sys-text-muted);
+    max-width: 750px;
+    margin-bottom: 2.5rem;
+}
+
+.cc-hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+}
+
+/* ==========================================================================
+   ESTILOS COMUNES DE SECCIÓN
+   ========================================================================== */
+.cc-section {
+    padding: 6rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cc-section-alt {
+    background-color: var(--cc-bg-alt, #0e1422);
+    max-width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Envolver secciones internas alternativas para centrado en monitores anchos */
+.cc-section-alt > :not(span):not(h2) {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cc-section-tag {
+    display: block;
+    color: var(--cc-sys-color-accent);
+    font-family: var(--cc-sys-font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.cc-section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 4rem;
+    letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   SECCIÓN 2: BENEFICIOS (Grid)
+   ========================================================================== */
+.cc-grid-beneficios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.cc-card {
+    background-color: var(--cc-sys-bg-surface);
+    padding: 3rem 2rem;
+    border-radius: var(--cc-sys-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all var(--cc-sys-transition-normal);
+    box-shadow: var(--cc-sys-shadow-premium);
+}
+
+.cc-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cc-sys-color-accent);
+    box-shadow: 0 15px 35px -5px rgba(6, 182, 212, 0.15);
+}
+
+.cc-card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.cc-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.cc-card p {
+    color: var(--cc-sys-text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   SECCIÓN 3: PLAN DE ESTUDIOS (Timeline)
+   ========================================================================== */
+.cc-timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+.cc-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--cc-sys-color-accent), var(--cc-sys-color-primary));
+}
+
+.cc-timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+}
+
+.cc-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.cc-timeline-dot {
+    position: absolute;
+    left: calc(-2.5rem + 1px);
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--cc-sys-color-accent);
+    border: 3px solid var(--cc-sys-bg-dark);
+    box-shadow: 0 0 12px var(--cc-sys-color-accent);
+}
+
+.cc-timeline-content {
+    background-color: var(--cc-sys-bg-surface);
+    padding: 2.2rem;
+    border-radius: var(--cc-sys-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cc-timeline-badge {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--cc-sys-color-accent);
+    font-family: var(--cc-sys-font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+}
+
+.cc-timeline-content h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.cc-timeline-content p {
+    color: var(--cc-sys-text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   [SNIPPET 1] - ACORDEÓN DE PREGUNTAS FRECUENTES (FAQ)
+   ========================================================================== */
+.cc-cmp-faq-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 2rem auto;
+}
+
+.cc-cmp-faq-item {
+    background-color: var(--cc-sys-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--cc-sys-radius-md);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color var(--cc-sys-transition-fast);
+}
+
+.cc-cmp-faq-item:hover {
+    border-color: var(--cc-sys-color-accent);
+}
+
+.cc-cmp-faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--cc-sys-text-main);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--cc-sys-transition-fast);
+}
+
+.cc-cmp-faq-trigger:hover {
+    color: var(--cc-sys-color-accent);
+}
+
+.cc-cmp-faq-icon {
+    font-family: var(--cc-sys-font-mono);
+    font-size: 1.2rem;
+    transition: transform var(--cc-sys-transition-normal) ease;
+    color: var(--cc-sys-color-accent);
+}
+
+.cc-cmp-faq-item.active .cc-cmp-faq-icon {
+    transform: rotate(180deg);
+}
+
+.cc-cmp-faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--cc-sys-transition-normal) ease-out, opacity var(--cc-sys-transition-normal) ease-out;
+    opacity: 0;
+}
+
+.cc-cmp-faq-inner {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    color: var(--cc-sys-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   [SNIPPET 2] - CONTADOR REGRESIVO DE URGENCIA
+   ========================================================================== */
+.cc-cmp-timer-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 1.5rem auto 2.5rem auto;
+    background-color: var(--cc-sys-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--cc-sys-radius-md);
+    padding: 1.2rem;
+    text-align: center;
+    box-shadow: var(--cc-sys-glow-cyan);
+}
+
+.cc-cmp-timer-title {
+    font-family: var(--cc-sys-font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--cc-sys-color-accent);
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.cc-cmp-timer-grid {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.cc-cmp-timer-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(9, 13, 22, 0.6);
+    border-radius: var(--cc-sys-radius-sm);
+    padding: 0.5rem 0.8rem;
+    min-width: 70px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.cc-cmp-timer-num {
+    font-family: var(--cc-sys-font-mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cc-sys-text-main);
+    line-height: 1;
+}
+
+.cc-cmp-timer-label {
+    font-size: 0.7rem;
+    color: var(--cc-sys-text-muted);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   [SNIPPET 3] - CARRUSEL DE TESTIMONIOS (SLIDER)
+   ========================================================================== */
+.cc-cmp-slider-viewport {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: var(--cc-sys-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--cc-sys-radius-lg);
+    overflow: hidden;
+    position: relative;
+    padding: 3rem 2.5rem 2rem 2.5rem;
+    box-shadow: var(--cc-sys-shadow-premium);
+}
+
+.cc-cmp-slider-track {
+    display: flex;
+    transition: transform var(--cc-sys-transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+    width: 300%; /* Número de slides * 100% */
+}
+
+.cc-cmp-slider-item {
+    width: 33.333%; /* 100% / Número de slides */
+    flex-shrink: 0;
+    padding: 0 1.5rem;
+}
+
+.cc-cmp-slider-text {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--cc-sys-text-main);
+    margin-bottom: 2rem;
+}
+
+.cc-cmp-slider-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cc-cmp-slider-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cc-sys-color-accent), var(--cc-sys-color-primary));
+    color: var(--cc-sys-bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.cc-cmp-slider-user h4 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.cc-cmp-slider-user span {
+    color: var(--cc-sys-text-dim);
+    font-size: 0.8rem;
+}
+
+/* Dots Navegación */
+.cc-cmp-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.cc-cmp-slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--cc-sys-text-dim);
+    cursor: pointer;
+    transition: all var(--cc-sys-transition-fast);
+}
+
+.cc-cmp-slider-dot.active {
+    background-color: var(--cc-sys-color-accent);
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   SECCIÓN 6: FORMULARIO (Módulo de Persistencia y Captura)
+   ========================================================================== */
+.cc-section-form {
+    padding: 6rem 5%;
+    background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.08), transparent 50%),
+                radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.08), transparent 50%);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cc-form-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.cc-form-info h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.cc-form-info p {
+    color: var(--cc-sys-text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.cc-form-list {
+    list-style: none;
+}
+
+.cc-form-list li {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: var(--cc-sys-text-main);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* El bloque contenedor del formulario */
+.cc-form-container {
+    background-color: var(--cc-sys-bg-surface);
+    padding: 3rem 2.5rem;
+    border-radius: var(--cc-sys-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--cc-sys-shadow-premium);
+    position: relative;
+}
+
+.cc-form-container h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.cc-form-sub {
+    color: var(--cc-sys-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* CONTROLES DE ENTRADA */
+.cc-input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.cc-input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cc-sys-text-muted);
+    margin-bottom: 0.5rem;
+    font-family: var(--cc-sys-font-mono);
+}
+
+.cc-input-group input {
+    width: 100%;
+    background-color: rgba(9, 13, 22, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--cc-sys-text-main);
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--cc-sys-radius-sm);
+    font-family: var(--cc-sys-font-sans);
+    font-size: 1rem;
+    transition: all var(--cc-sys-transition-fast);
+}
+
+.cc-input-group input:focus {
+    outline: none;
+    border-color: var(--cc-sys-color-accent);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25);
+    background-color: rgba(9, 13, 22, 0.8);
+}
+
+/* Clases para Validación Visual asignadas dinámicamente */
+.cc-input-group.success input {
+    border-color: var(--cc-sys-color-success);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.cc-input-group.error input {
+    border-color: var(--cc-sys-color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.cc-error-text {
+    color: var(--cc-sys-color-error);
+    font-size: 0.78rem;
+    display: block;
+    margin-top: 0.4rem;
+    font-weight: 500;
+}
+
+/* BOTÓN DE ENVÍO DE FORMULARIO */
+.cc-btn-submit {
+    width: 100%;
+    background-color: var(--cc-sys-color-primary);
+    color: var(--cc-sys-text-main);
+    border: none;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--cc-sys-radius-sm);
+    cursor: pointer;
+    transition: all var(--cc-sys-transition-fast);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.cc-btn-submit:hover {
+    background-color: var(--cc-sys-color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+}
+
+/* Mensaje de retroalimentación flotante dentro de contenedor */
+.cc-feedback-message {
+    padding: 1rem;
+    border-radius: var(--cc-sys-radius-sm);
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.cc-feedback-message.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--cc-sys-color-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.cc-feedback-message.error {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--cc-sys-color-error);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   [SNIPPET 4] - NOTIFICACIÓN SOCIAL FLOTANTE (SOCIAL PROOF TOAST)
+   ========================================================================== */
+.cc-cmp-toast-wrapper {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 2000;
+    max-width: 320px;
+    background-color: var(--cc-sys-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--cc-sys-radius-md);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), var(--cc-sys-glow-cyan);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    opacity: 0;
+    transform: translateY(100px); /* Oculto por debajo del viewport */
+}
+
+.cc-cmp-toast-wrapper.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cc-cmp-toast-body {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    gap: 1rem;
+}
+
+.cc-cmp-toast-indicator {
+    width: 12px;
+    height: 12px;
+    background-color: var(--cc-sys-color-success);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 0 8px var(--cc-sys-color-success);
+}
+
+.cc-cmp-toast-indicator::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: inherit;
+    animation: pulse 1.8s infinite ease-out;
+}
+
+@keyframes pulse {
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+.cc-cmp-toast-content p {
+    font-size: 0.85rem;
+    color: var(--cc-sys-text-main);
+    margin: 0.1rem 0;
+    line-height: 1.4;
+}
+
+.cc-cmp-toast-badge {
+    font-family: var(--cc-sys-font-mono);
+    font-size: 0.7rem;
+    color: var(--cc-sys-color-accent);
+    font-weight: 700;
+    display: block;
+    text-transform: uppercase;
+}
+
+.cc-cmp-toast-time {
+    font-size: 0.72rem;
+    color: var(--cc-sys-text-dim);
+    display: block;
+}
+
+/* ==========================================================================
+   SECCIÓN 7: FOOTER
+   ========================================================================== */
+.cc-footer {
+    background-color: #06090f;
+    padding: 4rem 5%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cc-footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+}
+
+.cc-footer-brand p {
+    color: var(--cc-sys-text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    max-width: 320px;
+}
+
+.cc-footer-info {
+    text-align: right;
+    color: var(--cc-sys-text-dim);
+    font-size: 0.85rem;
+}
+
+.cc-footer-info p {
+    margin-bottom: 0.3rem;
+}
+
+/* ==========================================================================
+   DISEÑO ADAPTATIVO (Responsive Breakpoints)
+   ========================================================================== */
+
+/* TABLETS (992px o inferior) */
+@media (max-width: 992px) {
+    .cc-navbar {
+        padding: 1.2rem 4%;
+    }
+    .cc-nav-links {
+        display: none; /* En E3.4 se puede proponer un menú móvil posterior */
+    }
+    .cc-form-wrapper {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .cc-form-info {
+        text-align: center;
+    }
+    .cc-form-list {
+        display: inline-block;
+        text-align: left;
+    }
+    .cc-footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .cc-footer-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .cc-footer-info {
+        text-align: center;
+    }
+}
+
+/* MÓVILES (768px o inferior) */
+@media (max-width: 768px) {
+    .cc-hero {
+        padding-top: 6rem;
+    }
+    .cc-hero-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+    }
+    .cc-hero-actions .cc-btn-primary,
+    .cc-hero-actions .cc-btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    .cc-timeline {
+        padding-left: 1.8rem;
+    }
+    .cc-timeline::before {
+        left: 4px;
+    }
+    .cc-timeline-dot {
+        left: calc(-1.8rem + 1px);
+        width: 10px;
+        height: 10px;
+    }
+    .cc-timeline-content {
+        padding: 1.5rem;
+    }
+    .cc-form-container {
+        padding: 2.2rem 1.5rem;
+    }
+}
+
+/* SMARTPHONES PEQUEÑOS (480px o inferior) */
+@media (max-width: 480px) {
+    .cc-cmp-toast-wrapper {
+        display: none !important; /* Desactiva el toast para liberar área táctil de conversión */
+    }
+    .cc-cmp-timer-box {
+        min-width: 60px;
+        padding: 0.4rem 0.6rem;
+    }
+    .cc-cmp-timer-num {
+        font-size: 1.4rem;
+    }
+    .cc-cmp-slider-viewport {
+        padding: 1.5rem 1rem;
+    }
+    .cc-cmp-slider-text {
+        font-size: 0.95rem;
+    }
+}
